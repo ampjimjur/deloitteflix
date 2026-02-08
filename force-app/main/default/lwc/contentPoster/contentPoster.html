@@ -1,0 +1,17 @@
+<template>
+  <template if:true={content}>
+    <div class="wrapper">
+      <div class={posterClass}></div>
+
+      <div class="info">
+        <p class="line"><strong>Name:</strong> {content.Name}</p>
+        <p class="line"><strong>Category:</strong> {content.Category__c}</p>
+        <p class="line"><strong>Type:</strong> {content.Content_type__c}</p>
+      </div>
+    </div>
+  </template>
+
+  <template if:false={content}>
+    <div class="empty">No content loaded</div>
+  </template>
+</template>

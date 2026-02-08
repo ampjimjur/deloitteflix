@@ -1,0 +1,36 @@
+.wrapper {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.poster {
+  width: 160px;
+  height: 240px;
+  border-radius: 10px;
+  background-color: #f3f3f3 !important;
+  background-image: none !important;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* cuando hay URL */
+.poster--withImage {
+  background-image: var(--poster-url);
+}
+
+.info {
+  flex: 1;
+}
+
+.line {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+}
+
+.empty {
+  padding: 10px;
+  font-size: 14px;
+}

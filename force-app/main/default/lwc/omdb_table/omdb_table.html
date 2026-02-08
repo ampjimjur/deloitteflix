@@ -1,0 +1,50 @@
+<template>
+  <lightning-card title="Resultados">
+    <div class="slds-p-around_medium">
+
+      <template if:true={hasRows}>
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+          <thead>
+            <tr>
+              <th scope="col"><div class="slds-truncate">Título</div></th>
+              <th scope="col"><div class="slds-truncate">Año</div></th>
+              <th scope="col"><div class="slds-truncate">Tipo</div></th>
+              <th scope="col"><div class="slds-truncate">Poster</div></th>
+              <th scope="col"><div class="slds-truncate">Acción</div></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <template for:each={rows} for:item="r">
+              <tr key={r.imdbID}>
+                <td><div class="slds-truncate" title={r.Title}>{r.Title}</div></td>
+                <td><div class="slds-truncate">{r.Year}</div></td>
+                <td><div class="slds-truncate">{r.Type}</div></td>
+
+                <td>
+                  <template if:true={r.Poster}>
+                    <img src={r.Poster} alt="poster" style="height:60px;border-radius:6px;" />
+                  </template>
+                </td>
+
+                <td>
+                  <lightning-button
+                    label="Ver detalle"
+                    variant="brand"
+                    data-id={r.imdbID}
+                    onclick={onDetailClick}>
+                  </lightning-button>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </template>
+
+      <template if:false={hasRows}>
+        <p class="slds-text-color_weak">Sin resultados todavía.</p>
+      </template>
+
+    </div>
+  </lightning-card>
+</template>

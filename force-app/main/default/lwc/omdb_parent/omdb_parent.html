@@ -1,0 +1,26 @@
+<template>
+  <lightning-card title="OMDB License Management">
+    <div class="slds-p-around_medium">
+
+      <c-omdb_searchbar
+        onsearch={handleSearch}
+        onclear={handleClear}>
+      </c-omdb_searchbar>
+
+      <div class="slds-grid slds-gutters slds-m-top_medium">
+
+        <!-- IZQUIERDA -->
+        <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-3">
+          <c-omdb_table rows={results} onselect={handleSelect}></c-omdb_table>
+        </div>
+
+        <!-- DERECHA -->
+        <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-3">
+          <c-omdb_detail imdb-id={selectedImdbId}></c-omdb_detail>
+        </div>
+
+      </div>
+
+    </div>
+  </lightning-card>
+</template>

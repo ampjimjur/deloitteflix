@@ -1,0 +1,16 @@
+.posterBig {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 10px;
+  display: block;
+}
+
+.posterEmpty {
+  max-width: 320px;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.plotText {
+  line-height: 1.5;
+}
